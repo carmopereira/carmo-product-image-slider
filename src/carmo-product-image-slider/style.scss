@@ -1,0 +1,13 @@
+.wp-block-create-block-carmo-product-image-slider {
+	.carousel-cell {
+		width: 100%;
+		display: block;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			object-fit: cover;
+		}
+	}
+}
