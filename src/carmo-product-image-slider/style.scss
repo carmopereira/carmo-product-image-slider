@@ -10,4 +10,41 @@
 			object-fit: cover;
 		}
 	}
+
+	// Before Flickity initialises, only the first slide is visible so the
+	// block already has its final height and nothing below it jumps.
+	.carousel:not(.flickity-enabled) .carousel-cell:not(:first-child) {
+		display: none;
+	}
+
+	// Desktop / mobile split, only present when the product has a mobile
+	// gallery. Flickity's watchCSS enables a carousel only while its ::after
+	// content is "flickity", so the hidden one is never initialised.
+	.carousel--desktop::after {
+		content: "flickity";
+		display: none;
+	}
+
+	.carousel--mobile {
+		display: none;
+	}
+
+	@media (max-width: 767px) {
+		.carousel--desktop {
+			display: none;
+		}
+
+		.carousel--desktop::after {
+			content: "";
+		}
+
+		.carousel--mobile {
+			display: block;
+		}
+
+		.carousel--mobile::after {
+			content: "flickity";
+			display: none;
+		}
+	}
 }

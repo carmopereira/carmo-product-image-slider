@@ -1,12 +1,13 @@
 === Carmo Product Image Slider ===
-Contributors:      carmoopereira
-Tags:               woocommerce, gallery, slider, carousel, lightbox
-Requires at least:  6.9
-Tested up to:       7.0
-Requires PHP:       8.2
-Stable tag: 0.1.11
-License:            GPL-2.0-or-later
-License URI:        https://www.gnu.org/licenses/gpl-2.0.html
+Contributors: carmopereira
+Donate link: https://ko-fi.com/carmopereira
+Tags: woocommerce, gallery, slider, carousel, lightbox
+Requires at least: 6.9
+Tested up to: 7.0
+Stable tag: 0.1.13
+Requires PHP: 8.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Replaces the WooCommerce product gallery with a Flickity carousel and a Fancybox lightbox.
 
@@ -40,7 +41,29 @@ end of a product page with gallery images to see it in action.
 The block only renders when there is an active WooCommerce product in scope
 and that product has at least one gallery image set.
 
+== Screenshots ==
+
+1. Product gallery displayed as a Flickity carousel on a WooCommerce product page.
+2. Full-size image opened in the Fancybox lightbox.
+
 == Changelog ==
 
+= 0.1.13 =
+* New: optional mobile gallery (4:5) on the product edit screen, shown instead of the product gallery on screens up to 767px wide.
+
+= 0.1.12 =
+* Fix: no more layout shift when the carousel initialises; only the first image shows until Flickity is ready.
+* Images now output width, height, srcset and sizes via wp_get_attachment_image().
+
+= 0.1.11 =
+* Security: escape block wrapper attributes and add direct-access guard to the render template.
+* Code: follow WordPress Coding Standards (prefixed function and variable names).
+* Build: plugin zip now ships the bundled Flickity and Fancybox assets.
+
 = 0.1.7 =
-* Current release.
+* Initial release.
+
+== Upgrade Notice ==
+
+= 0.1.11 =
+Hardens output escaping in the block render template. Recommended for all users.

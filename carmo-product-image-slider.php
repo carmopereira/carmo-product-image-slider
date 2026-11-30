@@ -1,14 +1,17 @@
 <?php
 /**
  * Plugin Name:       Carmo Product Image Slider
+ * Plugin URI:        https://github.com/carmopereira/carmo-product-image-slider
  * Description:       Displays a Flickity carousel with Fancybox lightbox for WooCommerce product gallery images.
- * Version:           0.1.11
+ * Version:           0.1.13
  * Requires at least: 6.9
  * Requires PHP:      8.2
- * Author:            carmoopereira
- * License:           GPL-2.0-or-later
+ * Author:            João Carmo Pereira
+ * Author URI:        https://profiles.wordpress.org/carmopereira/
+ * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       carmo-product-image-slider
+ * Domain Path:       /languages
  *
  * @package CarmoProductImageSlider
  */
@@ -20,6 +23,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'CARMO_PISLIDER_PLUGIN_FILE', __FILE__ );
+
+require_once __DIR__ . '/includes/class-mobile-gallery.php';
+
+if ( is_admin() ) {
+	require_once __DIR__ . '/includes/admin/class-mobile-gallery-meta-box.php';
+	( new CarmoProductImageSlider\Admin\Mobile_Gallery_Meta_Box() )->register();
+}
 
 /**
  * Registers the block type(s) from the build metadata.
