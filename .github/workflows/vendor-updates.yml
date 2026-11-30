@@ -1,0 +1,58 @@
+name: Vendor updates
+
+# Weekly check for new Flickity / Fancybox releases on npm.
+# Opens (or updates) an issue when the bundled copies in assets/vendor/
+# are behind, and closes it once they are up to date again.
+
+on:
+  schedule:
+    - cron: '0 8 * * 1' # Mondays 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vendor-updates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_TITLE: 'Vendor updates available (Flickity / Fancybox)'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Compare bundled versions with npm
+        id: check
+        run: node scripts/check-vendor-updates.js --body "$RUNNER_TEMP/report.md"
+
+      - name: Find open issue
+        id: issue
+        run: |
+          number=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == env.ISSUE_TITLE)) | .[0].number // empty")
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update issue
+        if: steps.check.outputs.outdated == 'true'
+        run: |
+          if [ -n "${{ steps.issue.outputs.number }}" ]; then
+            gh issue edit "${{ steps.issue.outputs.number }}" --body-file "$RUNNER_TEMP/report.md"
+            echo "Updated issue #${{ steps.issue.outputs.number }}"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/report.md" --assignee "${{ github.repository_owner }}"
+          fi
+
+      - name: Close issue when up to date
+        if: steps.check.outputs.outdated == 'false' && steps.issue.outputs.number != ''
+        run: |
+          gh issue close "${{ steps.issue.outputs.number }}" --comment "All bundled vendor libraries are up to date. Closing."
