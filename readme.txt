@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/carmopereira
 Tags: woocommerce, gallery, slider, carousel, lightbox
 Requires at least: 6.9
 Tested up to: 7.0
-Stable tag: 0.1.14
+Stable tag: 0.1.15
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,6 +47,9 @@ and that product has at least one gallery image set.
 2. Full-size image opened in the Fancybox lightbox.
 
 == Changelog ==
+
+= 0.1.15 =
+* Update Flickity to 3.0.0 (page dots are now accessible buttons, smaller script).
 
 = 0.1.14 =
 * Update Fancybox to 6.1.15 (keeps image alt text in the lightbox, no accidental close after selecting text).

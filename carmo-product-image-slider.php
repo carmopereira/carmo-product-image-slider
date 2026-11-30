@@ -3,7 +3,7 @@
  * Plugin Name:       Carmo Product Image Slider
  * Plugin URI:        https://github.com/carmopereira/carmo-product-image-slider
  * Description:       Displays a Flickity carousel with Fancybox lightbox for WooCommerce product gallery images.
- * Version:           0.1.14
+ * Version:           0.1.15
  * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            João Carmo Pereira
