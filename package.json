@@ -1,6 +1,6 @@
 {
 	"name": "carmo-product-image-slider",
-	"version": "0.1.17",
+	"version": "0.1.18",
 	"description": "Displays a Flickity carousel with Fancybox lightbox for WooCommerce product gallery images.",
 	"author": "João Carmo Pereira",
 	"license": "GPL-2.0-or-later",
@@ -22,6 +22,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
+		"plugin-zip:wporg": "wp-scripts plugin-zip && zip -dq carmo-product-image-slider.zip carmo-product-image-slider/includes/class-github-updater.php && mv carmo-product-image-slider.zip carmo-product-image-slider-wporg.zip",
 		"start": "wp-scripts start --webpack-copy-php --blocks-manifest",
 		"prebuild": "npm version patch --no-git-tag-version && node scripts/sync-version.js",
 		"updateGIT": "node scripts/update-git.js",

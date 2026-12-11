@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/carmopereira
 Tags: woocommerce, gallery, slider, carousel, lightbox
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 0.1.17
+Stable tag: 0.1.18
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,6 +47,9 @@ and that product has at least one gallery image set.
 2. Full-size image opened in the Fancybox lightbox.
 
 == Changelog ==
+
+= 0.1.18 =
+* Updates from GitHub releases for installs outside WordPress.org (the WordPress.org build leaves the updater out).
 
 = 0.1.17 =
 * Tested up to WordPress 7.2.
