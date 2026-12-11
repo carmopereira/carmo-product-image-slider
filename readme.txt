@@ -3,8 +3,8 @@ Contributors: carmopereira
 Donate link: https://ko-fi.com/carmopereira
 Tags: woocommerce, gallery, slider, carousel, lightbox
 Requires at least: 6.9
-Tested up to: 7.0
-Stable tag: 0.1.16
+Tested up to: 7.2
+Stable tag: 0.1.17
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,6 +47,10 @@ and that product has at least one gallery image set.
 2. Full-size image opened in the Fancybox lightbox.
 
 == Changelog ==
+
+= 0.1.17 =
+* Tested up to WordPress 7.2.
+* Add languages/ with a translation template (.pot); the editor placeholder title is now in English so it can be translated.
 
 = 0.1.16 =
 * Accessibility: hidden slides are no longer focusable, and closing the lightbox moves the carousel to the last viewed image (fixes the "Blocked aria-hidden" browser warning).

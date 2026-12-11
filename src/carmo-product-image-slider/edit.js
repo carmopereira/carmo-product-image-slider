@@ -9,7 +9,7 @@ export default function Edit() {
 			<Placeholder
 				icon="images-alt2"
 				label={ __(
-					'Slider de Imagens do Produto',
+					'Product Image Slider',
 					'carmo-product-image-slider'
 				) }
 				instructions={ __(

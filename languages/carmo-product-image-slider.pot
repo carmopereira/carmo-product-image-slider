@@ -1,0 +1,83 @@
+# Copyright (C) 2026 João Carmo Pereira
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Carmo Product Image Slider 0.1.17\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/carmo-product-image-slider\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T10:49:18+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: carmo-product-image-slider\n"
+
+#. Plugin Name of the plugin
+#: carmo-product-image-slider.php
+msgid "Carmo Product Image Slider"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: carmo-product-image-slider.php
+msgid "https://github.com/carmopereira/carmo-product-image-slider"
+msgstr ""
+
+#. Description of the plugin
+#: carmo-product-image-slider.php
+msgid "Displays a Flickity carousel with Fancybox lightbox for WooCommerce product gallery images."
+msgstr ""
+
+#. Author of the plugin
+#: carmo-product-image-slider.php
+msgid "João Carmo Pereira"
+msgstr ""
+
+#. Author URI of the plugin
+#: carmo-product-image-slider.php
+msgid "https://profiles.wordpress.org/carmopereira/"
+msgstr ""
+
+#: includes/admin/class-mobile-gallery-meta-box.php:42
+msgid "Mobile gallery (4:5)"
+msgstr ""
+
+#: includes/admin/class-mobile-gallery-meta-box.php:61
+msgid "Shown instead of the product gallery on phones. Leave empty to use the product gallery everywhere."
+msgstr ""
+
+#: includes/admin/class-mobile-gallery-meta-box.php:67
+#: includes/admin/class-mobile-gallery-meta-box.php:153
+msgid "Remove image"
+msgstr ""
+
+#: includes/admin/class-mobile-gallery-meta-box.php:74
+msgid "Add mobile gallery images"
+msgstr ""
+
+#: includes/admin/class-mobile-gallery-meta-box.php:151
+msgid "Add images to the mobile gallery"
+msgstr ""
+
+#: includes/admin/class-mobile-gallery-meta-box.php:152
+msgid "Add to mobile gallery"
+msgstr ""
+
+#: build/carmo-product-image-slider/index.js:1
+msgid "Product Image Slider"
+msgstr ""
+
+#: build/carmo-product-image-slider/index.js:1
+msgid "This block displays the product gallery images as a Flickity carousel with Fancybox lightbox. It will render on the front end for WooCommerce products."
+msgstr ""
+
+#: build/carmo-product-image-slider/block.json
+msgctxt "block title"
+msgid "Carmo Product Image Slider"
+msgstr ""
+
+#: build/carmo-product-image-slider/block.json
+msgctxt "block description"
+msgid "Displays a Flickity carousel with Fancybox lightbox for WooCommerce product gallery images."
+msgstr ""
