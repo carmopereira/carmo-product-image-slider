@@ -1,6 +1,6 @@
 name: Vendor updates
 
-# Weekly check for new Flickity / Fancybox releases on npm.
+# Weekly check for new Flickity / PhotoSwipe releases on npm.
 # Opens (or updates) an issue when the bundled copies in assets/vendor/
 # are behind, and closes it once they are up to date again.
 
@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
-      ISSUE_TITLE: 'Vendor updates available (Flickity / Fancybox)'
+      ISSUE_TITLE: 'Vendor updates available (Flickity / PhotoSwipe)'
     steps:
       - uses: actions/checkout@v4
 

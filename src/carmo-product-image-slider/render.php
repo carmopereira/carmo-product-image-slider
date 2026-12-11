@@ -26,7 +26,7 @@ if ( empty( $carmo_pislider_gallery_image_ids ) && empty( $carmo_pislider_mobile
 	return;
 }
 
-// Enqueue vendor assets (Flickity + Fancybox).
+// Enqueue vendor assets (Flickity + PhotoSwipe).
 carmo_product_image_slider_enqueue_vendor_assets();
 
 $carmo_pislider_has_mobile = ! empty( $carmo_pislider_mobile_image_ids );
@@ -49,7 +49,6 @@ $carmo_pislider_carousels = array(
 	array(
 		'ids'   => $carmo_pislider_gallery_image_ids,
 		'class' => $carmo_pislider_has_mobile ? 'carousel carousel--desktop' : 'carousel',
-		'group' => 'gallery',
 	),
 );
 
@@ -57,7 +56,6 @@ if ( $carmo_pislider_has_mobile ) {
 	$carmo_pislider_carousels[] = array(
 		'ids'   => $carmo_pislider_mobile_image_ids,
 		'class' => 'carousel carousel--mobile',
-		'group' => 'gallery-mobile',
 	);
 }
 
@@ -73,9 +71,10 @@ $carmo_pislider_image_attr = $carmo_pislider_has_mobile ? array( 'loading' => 'l
 	?>
 	<div class="<?php echo esc_attr( $carmo_pislider_carousel['class'] ); ?>" data-flickity='<?php echo esc_attr( (string) wp_json_encode( $carmo_pislider_flickity_options ) ); ?>'>
 		<?php foreach ( $carmo_pislider_carousel['ids'] as $carmo_pislider_image_id ) :
-			$carmo_pislider_full_url = wp_get_attachment_image_url( $carmo_pislider_image_id, 'full' );
+			// Full-size URL and dimensions: PhotoSwipe needs the size up front.
+			$carmo_pislider_full = wp_get_attachment_image_src( $carmo_pislider_image_id, 'full' );
 
-			if ( ! $carmo_pislider_full_url ) {
+			if ( ! $carmo_pislider_full ) {
 				continue;
 			}
 
@@ -83,7 +82,7 @@ $carmo_pislider_image_attr = $carmo_pislider_has_mobile ? array( 'loading' => 'l
 			// reserves the image's space before it loads.
 			$carmo_pislider_image_html = wp_get_attachment_image( $carmo_pislider_image_id, 'large', false, $carmo_pislider_image_attr );
 		?>
-			<a class="carousel-cell" data-fancybox="<?php echo esc_attr( $carmo_pislider_carousel['group'] ); ?>" href="<?php echo esc_url( $carmo_pislider_full_url ); ?>">
+			<a class="carousel-cell" href="<?php echo esc_url( $carmo_pislider_full[0] ); ?>" data-pswp-width="<?php echo esc_attr( (string) $carmo_pislider_full[1] ); ?>" data-pswp-height="<?php echo esc_attr( (string) $carmo_pislider_full[2] ); ?>">
 				<?php echo wp_kses_post( $carmo_pislider_image_html ); ?>
 			</a>
 		<?php endforeach; ?>

@@ -13,7 +13,7 @@ export default function Edit() {
 					'carmo-product-image-slider'
 				) }
 				instructions={ __(
-					'This block displays the product gallery images as a Flickity carousel with Fancybox lightbox. It will render on the front end for WooCommerce products.',
+					'This block displays the product gallery images as a Flickity carousel with PhotoSwipe lightbox. It will render on the front end for WooCommerce products.',
 					'carmo-product-image-slider'
 				) }
 			/>

@@ -1,17 +1,22 @@
-/* global Flickity, Fancybox */
+/* global Flickity, PhotoSwipe, PhotoSwipeLightbox */
 /**
- * Front-end glue between Flickity and Fancybox.
+ * Front-end glue between Flickity and PhotoSwipe.
  *
- * Flickity marks off-screen cells with aria-hidden, but our cells are links,
- * so they stay focusable: Tab walks into hidden slides, and closing the
- * lightbox on another image puts focus back on a hidden cell. Browsers flag
- * that ("Blocked aria-hidden on an element because its descendant retained
- * focus") and screen-reader users lose their place.
+ * - Each carousel gets its own PhotoSwipe gallery (desktop and mobile
+ *   galleries stay separate).
+ * - Flickity marks off-screen cells with aria-hidden, but the cells are
+ *   links, so they would stay focusable: Tab would walk into hidden slides
+ *   and focus could land on a hidden cell ("Blocked aria-hidden on an
+ *   element because its descendant retained focus"). Only the selected cell
+ *   is kept focusable.
+ * - Closing the lightbox moves the carousel to the image that was being
+ *   viewed, so the zoom-out lands on a visible thumbnail.
  */
 ( function () {
 	'use strict';
 
-	const CAROUSEL_SELECTOR = '.wp-block-create-block-carmo-product-image-slider .carousel';
+	const CAROUSEL_SELECTOR =
+		'.wp-block-create-block-carmo-product-image-slider .carousel';
 
 	/**
 	 * Only the selected cell(s) can take focus. If focus is on a cell that
@@ -33,7 +38,7 @@
 
 			el.setAttribute( 'tabindex', '-1' );
 
-			if ( el.contains( document.activeElement ) ) {
+			if ( el.contains( el.ownerDocument.activeElement ) ) {
 				focusWasHidden = true;
 			}
 		} );
@@ -49,61 +54,112 @@
 	 * @param {Flickity} flkty Carousel instance.
 	 */
 	function clearFocusable( flkty ) {
-		flkty.cells.forEach( ( cell ) => cell.element.removeAttribute( 'tabindex' ) );
+		flkty.cells.forEach( ( cell ) =>
+			cell.element.removeAttribute( 'tabindex' )
+		);
 	}
 
-	function initCarousels() {
-		document.querySelectorAll( CAROUSEL_SELECTOR ).forEach( ( element ) => {
-			const flkty = Flickity.data( element );
+	/**
+	 * Wires focus handling for one carousel.
+	 *
+	 * @param {Flickity} flkty Carousel instance.
+	 */
+	function initFocus( flkty ) {
+		// 'select' fires synchronously right after Flickity updates
+		// aria-hidden, so focus is fixed before the browser checks it.
+		flkty.on( 'select', () => syncFocusable( flkty ) );
+		flkty.on( 'deactivate', () => clearFocusable( flkty ) );
 
-			if ( ! flkty ) {
-				return;
-			}
+		if ( flkty.isActive ) {
+			syncFocusable( flkty );
+		}
+	}
 
-			// 'select' fires synchronously right after Flickity updates
-			// aria-hidden, so focus is fixed before the browser checks it.
-			flkty.on( 'select', () => syncFocusable( flkty ) );
-			flkty.on( 'deactivate', () => clearFocusable( flkty ) );
+	/**
+	 * Opens PhotoSwipe from the carousel's links.
+	 *
+	 * @param {HTMLElement}   element Carousel element.
+	 * @param {Flickity|null} flkty   Carousel instance, if Flickity loaded.
+	 */
+	function initLightbox( element, flkty ) {
+		const lightbox = new PhotoSwipeLightbox( {
+			gallery: element,
+			children: 'a.carousel-cell',
+			pswpModule: PhotoSwipe,
+			// Focus is handed back below, to the cell that is visible then.
+			returnFocus: false,
+		} );
 
-			if ( flkty.isActive ) {
-				syncFocusable( flkty );
+		let focusWasInCarousel = false;
+
+		lightbox.on( 'beforeOpen', () => {
+			focusWasInCarousel = element.contains(
+				element.ownerDocument.activeElement
+			);
+		} );
+
+		// Show the image that was open, before the zoom-out animation
+		// measures the thumbnail it shrinks into.
+		lightbox.on( 'close', () => {
+			if ( flkty && flkty.isActive && lightbox.pswp ) {
+				flkty.select( lightbox.pswp.currIndex, false, true );
 			}
 		} );
-	}
 
-	function initLightbox() {
-		Fancybox.bind( '[data-fancybox]', {
-			on: {
-				// Before Fancybox puts focus back on the image's link, move the
-				// carousel to that image so the link is visible and focusable.
-				close( fancybox ) {
-					const slide = fancybox.getSlide();
-					const trigger = slide && slide.triggerEl;
-					const carousel = trigger && trigger.closest( '.carousel' );
-					const flkty = carousel && Flickity.data( carousel );
+		lightbox.on( 'destroy', () => {
+			if ( focusWasInCarousel && flkty && flkty.selectedElement ) {
+				flkty.selectedElement.focus( { preventScroll: true } );
+			}
+		} );
 
-					if ( ! flkty || ! flkty.isActive ) {
-						return;
-					}
+		// A mouse drag on the carousel ends with a click on a link: that
+		// click must not open the lightbox. Capture runs before PhotoSwipe's
+		// own click handler on the same element.
+		if ( flkty ) {
+			let justDragged = false;
 
-					const index = flkty.cells.findIndex( ( cell ) => cell.element === trigger );
+			flkty.on( 'dragStart', () => {
+				justDragged = true;
+			} );
+			flkty.on( 'dragEnd', () => {
+				window.setTimeout( () => {
+					justDragged = false;
+				}, 0 );
+			} );
 
-					if ( index > -1 ) {
-						flkty.select( index, false, true );
+			element.addEventListener(
+				'click',
+				( event ) => {
+					if ( justDragged ) {
+						event.preventDefault();
+						event.stopImmediatePropagation();
 					}
 				},
-			},
-		} );
+				true
+			);
+		}
+
+		lightbox.init();
 	}
 
 	function init() {
-		if ( typeof Flickity !== 'undefined' ) {
-			initCarousels();
-		}
+		const hasFlickity = typeof Flickity !== 'undefined';
+		const hasPhotoSwipe =
+			typeof PhotoSwipe !== 'undefined' &&
+			typeof PhotoSwipeLightbox !== 'undefined';
 
-		if ( typeof Fancybox !== 'undefined' ) {
-			initLightbox();
-		}
+		document.querySelectorAll( CAROUSEL_SELECTOR ).forEach( ( element ) => {
+			const flkty = hasFlickity ? Flickity.data( element ) : null;
+
+			if ( flkty ) {
+				initFocus( flkty );
+			}
+
+			// Without PhotoSwipe the links still open the full-size image.
+			if ( hasPhotoSwipe ) {
+				initLightbox( element, flkty || null );
+			}
+		} );
 	}
 
 	// Flickity auto-initialises [data-flickity] on DOMContentLoaded; this

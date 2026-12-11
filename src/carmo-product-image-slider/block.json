@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "create-block/carmo-product-image-slider",
-	"version": "0.1.18",
+	"version": "0.1.19",
 	"title": "Carmo Product Image Slider",
 	"category": "woocommerce",
 	"icon": "images-alt2",
-	"description": "Displays a Flickity carousel with Fancybox lightbox for WooCommerce product gallery images.",
+	"description": "Displays a Flickity carousel with PhotoSwipe lightbox for WooCommerce product gallery images.",
 	"example": {},
 	"supports": {
 		"html": false,

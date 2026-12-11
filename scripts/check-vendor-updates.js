@@ -19,13 +19,13 @@ const vendorDir = process.env.VENDOR_DIR || path.join( root, 'assets', 'vendor' 
 
 const LIBRARIES = [
 	{
-		name: 'Fancybox',
-		npm: '@fancyapps/ui',
-		file: 'fancybox.umd.js',
-		// Minified build contains e.g. version:`6.1.15`
-		pattern: /version:[`"']([0-9]+\.[0-9]+\.[0-9]+)[`"']/,
-		changelog: 'https://github.com/fancyapps/ui/blob/main/CHANGELOG.md',
-		files: 'dist/fancybox/fancybox.umd.js, dist/fancybox/fancybox.css',
+		name: 'PhotoSwipe',
+		npm: 'photoswipe',
+		file: 'photoswipe.umd.min.js',
+		// Header comment: "PhotoSwipe 5.4.4 - https://photoswipe.com"
+		pattern: /PhotoSwipe ([0-9]+\.[0-9]+\.[0-9]+) -/,
+		changelog: 'https://github.com/dimsemenov/PhotoSwipe/releases',
+		files: 'dist/umd/photoswipe.umd.min.js, dist/umd/photoswipe-lightbox.umd.min.js, dist/photoswipe.css',
 	},
 	{
 		name: 'Flickity',
